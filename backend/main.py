@@ -9,8 +9,10 @@ from routes.accounts import router as accounts_router
 from routes.transactions import router as transactions_router
 from routes.profile import router as profile_router
 
+
 # Create Database Tables
 Base.metadata.create_all(bind=engine)
+
 
 # Create FastAPI Application
 app = FastAPI(
@@ -19,25 +21,28 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 # React Frontend Connection
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://bank-management-system-rosy-six.vercel.app"
-        "https://sgbank.vercel.app"
+        "https://bank-management-system-rosy-six.vercel.app",
+        "https://sgbank.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+
 # Register Routers
 app.include_router(auth_router)
 app.include_router(accounts_router)
 app.include_router(transactions_router)
 app.include_router(profile_router)
+
 
 # Home Route
 @app.get("/")
